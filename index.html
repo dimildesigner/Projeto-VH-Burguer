@@ -3,17 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VH Burguer</title>
+    <title>VH Burger</title>
   </head>
   <body>
     <header>
       <nav>
         <!-- Nome e logotipo da Hamburgueria -->
-        <a href="#" class="logo">VH Burguer 🍔</a>
+        <a href="#" class="logo">
+        <img
+              src="images/vh-burger-logotipo.svg"
+              alt="Logotipo do VH Burger"
+            />
+        </a>
         <!-- Menu de navegação -->
         <ul>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
           <li><a href="#monte">Monte seu hambúrguer</a></li>
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#reserva">Reserva</a></li>
@@ -26,7 +32,7 @@
 
     <!-- Seção de boas-vindas -->
     <section id="boas-vindas">
-      <h1>VH Burguer 🍔</h1>
+      <h1>VH Burger 🍔</h1>
       <h2>Bem-vindo a <strong>melhor hamburgueria da cidade</strong>!</h2>
       <p><i>Descubra nossos deliciosos hambúrgueres e acompanhamentos!</i></p>
     </section>
@@ -42,10 +48,134 @@
         <li>VH-Calabresa</li>
         <li>VH-Frango</li>
         <li>VH-Egg</li>
-        <li>VH-Salada</li>
+        <li>VH-Vegano</li>
         <li>Acompanhamentos</li>
         <li>Bebidas</li>
       </ul>
+    </section>
+    <br />
+    <hr />
+
+    <!-- Seção dos cardapio -->
+    <section id="cardapio">
+      <h2>Cadrápio</h2>
+      <div>
+        <!-- Produto 1 Burger Classico -->
+        <article>
+          <div>
+            <img
+              src="images/vh-burger-classico.jpg"
+              alt="Foto do VH Burger Clássico: Pão de hambúrguer com gergilin, carne, queijo, alface e tomate."
+            />
+          </div>
+          <h3>VH-Burger Clássico</h3>
+          <p>Pão de hambúrguer com gergelim, carne, queijo, alface e tomate.</p>
+          <span>R$ 29,90</span>
+          <button>Adicionar ao pedido</button>
+        </article>
+
+        <!-- Produto 2 Burger Bacon -->
+        <article>
+          <div>
+            <img
+              src="images/vh-burger-bacon.jpg"
+              alt="Foto do VH Burger Bacon: Pão de hambúrguer com gergilin, carne, queijo e bacon."
+            />
+          </div>
+          <h3>VH-Bacon</h3>
+          <p>Pão de hambúrguer com gergelim, carne, queijo e bacon.</p>
+          <span>R$ 32,90</span>
+          <button>Adicionar ao pedido</button>
+        </article>
+
+        <!-- Produto 3 Burger Calabresa -->
+        <article>
+          <div>
+            <img
+              src="images/vh-burger-calabresa.jpg"
+              alt="Foto do VH Burger Calabresa: Pão de hambúrguer com gergilin, carne, queijo e calabresa."
+            />
+          </div>
+          <h3>VH-Calabresa</h3>
+          <p>
+            Pão de hambúrguer com gergelim, carne, queijo, calabresa e cebola
+            roxa.
+          </p>
+          <span>R$ 26,90</span>
+          <button>Adicionar ao pedido</button>
+        </article>
+
+        <!-- Produto 4 Burger Frango -->
+        <article>
+          <div>
+            <img
+              src="images/vh-burger-frango.jpg"
+              alt="Foto do VH Burger Frango: Pão de hambúrguer com gergilin, frango, queijo e tomate."
+            />
+          </div>
+          <h3>VH-Frango</h3>
+          <p>Pão de hambúrguer com gergelim, frango, queijo e tomate.</p>
+          <span>R$ 24,90</span>
+          <button>Adicionar ao pedido</button>
+        </article>
+
+        <!-- Produto 5 Burger Egg -->
+        <article>
+          <div>
+            <img
+              src="images/vh-burger-egg.jpg"
+              alt="Foto do VH Burger Egg: Pão de hambúrguer com gergilin, carne, ovo, queijo e tomate."
+            />
+          </div>
+          <h3>VH-Egg</h3>
+          <p>Pão de hambúrguer com gergelim, carne, ovo, queijo e tomate.</p>
+          <span>R$ 28,90</span>
+          <button>Adicionar ao pedido</button>
+        </article>
+
+        <!-- Produto 6 Burger Vegano -->
+        <article>
+          <div>
+            <img
+              src="images/vh-burger-vegetariano.jpg"
+              alt="Foto do VH Burger Vegano: Pão integral com gergelim e aveia, carne de soja, abobrinha, tomate e creme de milho."
+            />
+          </div>
+          <h3>VH-Vegano</h3>
+          <p>Pão integral com gergelim e aveia, carne de soja, abobrinha, tomate e creme de milho.</p>
+          <span>R$ 35,90</span>
+          <button>Adicionar ao pedido</button>
+        </article>
+
+        <!-- Produto 7 Porções -->
+        <article>
+          <div>
+            <img
+              src="images/fritas.jpg"
+              alt="Foto de Acompanhamentos, fritas."
+            />
+          </div>
+          <h3>Acompanhamentos</h3>
+          <p>Acompanhamentos deliciosos para complementar o seu hambúrguer.</p>
+          <span>R$ 14,90</span>
+          <button>Adicionar ao pedido</button>
+        </article>
+
+        <!-- Produto 8 Bebidas -->
+        <article>
+          <div>
+            <img
+              src="images/bebidas.jpg"
+              alt="Foto de bebidas refrescantes."
+            />
+          </div>
+          <h3>Bebidas</h3>
+          <p>Bebidas refrescantes para acompanhar o seu hambúrguer.</p>
+          <span>R$ 9,90</span>
+          <button>Adicionar ao pedido</button>
+        </article>
+      </div>
+      
     </section>
     <br />
     <hr />
@@ -69,8 +199,14 @@
     <!-- Seção sobre a empresa -->
     <section id="sobre">
       <h2>Quem somos</h2>
+      <div>
+            <img
+              src="images/Fachada-VH-Burguer-com-logotipo.jpg"
+              alt="Foto da fachada da hamburgueria VH Burger."
+            />
+      </div>
       <p>
-        O VH Burguer é um restaurante especializado em hambúrgueres artesanais,
+        O VH Burger é um restaurante especializado em hambúrgueres artesanais,
         preparados com ingredientes frescos e de alta qualidade. Nossa missão é
         oferecer a melhor experiência de sabor e atendimento.
       </p>
@@ -92,7 +228,7 @@
     <!-- Seção de reserva -->
     <section id="reserva">
       <h2>Faça sua reserva</h2>
-      <p>Reserve sua mesa e garanta uma experiência incrível no VH Burguer!</p>
+      <p>Reserve sua mesa e garanta uma experiência incrível no VH Burger!</p>
       <form>
         <label for="nome">Nome:</label>
         <input type="text" id="nome" name="nome" required />
@@ -127,7 +263,7 @@
 
     <!-- Rodapé -->
     <footer>
-      <p>&copy; 2024 VH Burguer. Todos os direitos reservados.</p>
+      <p>&copy; 2024 VH Burger. Todos os direitos reservados.</p>
       <br />
     </footer>
   </body>
