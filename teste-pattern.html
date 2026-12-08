@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Pattern - Painel da Marca</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Seção do site que receberá o background */
+    .secao-marca {
+      position: relative;
+      width: 100%;
+      min-height: 450px;
+      background-color: #141414; /* Fundo escuro para destacar o branco e o laranja do logo */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: sans-serif;
+      color: #ffffff;
+    }
+
+    /* Camada que cria o padrão repetitivo (Painel de Marca) */
+    .secao-marca::before {
+      content: "";
+      position: absolute;
+      /* Aumentamos a área para que, ao inclinar, não fiquem bordas vazias */
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      
+      /* Troque 'logo-vh.png' pelo caminho real do seu arquivo de imagem */
+      background-image: url('images/vh-burger-icone-bg.svg');
+      background-size: 300px auto; /* Tamanho de cada ícone */
+      background-repeat: repeat;
+      
+      /* Deixa o padrão sutil para não atrapalhar a leitura do conteúdo */
+      opacity: 0.08; 
+      
+      /* Inclinação leve estilo backdrop moderno (use 0deg se preferir reto) */
+      transform: rotate(-12deg); 
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Conteúdo principal da seção (fica acima do pattern) */
+    .conteudo {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .conteudo h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .conteudo p {
+      font-size: 1.1rem;
+      color: #cccccc;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="secao-marca">
+    <div class="conteudo">
+      <h2>Título da Sua Seção</h2>
+      <p>O padrão do logotipo fica sutilmente repetido ao fundo no estilo painel de marca, garantindo leitura perfeita para seus textos e botões.</p>
+    </div>
+  </section>
+
+</body>
+</html>

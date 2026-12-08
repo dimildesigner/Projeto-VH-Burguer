@@ -1,0 +1,418 @@
+/* ==========================================================
+   VH Burger — home.css
+   Organização: 1) Variáveis  2) Reset  3) Tags  4) Componentes
+   (botões, links)  5) Seções (por id)  6) Responsivo
+   ========================================================== */
+
+/* 1) VARIÁVEIS — mude a cor aqui e ela muda no site todo */
+:root {
+    --escuro: #1f1814;
+    --amarelo: #ffa300;
+    --amarelinho: #ffa20082;
+    --amarelo-suave: #ffeeaa;
+    --vermelho: #d40000;
+    --vermelho-sombra: #451201;
+    --creme: #fff5eb;
+    --borda: #e8d9cd;
+    --texto-suave: #6b6560;    
+    --fonte-titulo: "Concert One", 'Impact', sans-serif;
+    --fonte-texto: 'Inter', Arial, sans-serif;
+    --largura: 1100px;
+}
+
+/* 2) SELETOR UNIVERSAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* padding não aumenta a largura do elemento */
+    font-family: var(--fonte-texto);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* 3) SELETORES POR TAG */
+body {
+    background: #fff;
+    color: var(--escuro);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+h1 { color: var(--amarelo); font-size: 56px; }
+h2 { text-align: center; font-size: 36px; margin-bottom: 40px; }
+h3 { font-size: 20px; }
+p  { font-size: 16px; color: var(--texto-suave); }
+img { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
+
+a { text-decoration: none; color: var(--vermelho); }
+a:hover { color: var(--amarelo); }
+
+.amarelo {
+    color: var(--amarelo);
+}
+
+.vermelho-sombra {
+    color: var(--vermelho-sombra);
+}
+
+section { padding: 72px 24px; scroll-margin-top: 64px; } /* compensa o header fixo */
+
+/* Conteúdo centralizado com largura máxima */
+section > *,
+nav,
+footer > * {
+    max-width: var(--largura);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 4) COMPONENTES REUTILIZÁVEIS */
+
+/* Botão amarelo (Ver cardápio / Reservar) */
+.botao-primario,
+button[type="submit"] {
+    display: inline-block;
+    background: var(--amarelo);
+    color: var(--escuro);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 32px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+.botao-primario:hover,
+button[type="submit"]:hover {
+    color: var(--escuro);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(244, 163, 0, .4);
+}
+
+/* Botão "Adicionar ao pedido": escuro → vermelho no hover */
+.adicionar-carrinho {
+    background: var(--escuro);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s;
+}
+.adicionar-carrinho:hover { background: var(--vermelho); }
+
+.link-seta { font-weight: 600; }
+.link-seta:hover { color: var(--vermelho); text-decoration: underline; }
+
+/* Foco visível para quem navega pelo teclado */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: 2px;
+}
+
+/* ---------- HEADER / NAVEGAÇÃO ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--escuro);
+    padding: 0 24px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 64px;
+}
+
+.logo img { height: 32px; width: auto; }
+
+.menu-links { display: flex; gap: 28px; }
+.menu-links a { color: var(--borda); font-size: 14px; }
+.menu-links a:hover { color: #fff; }
+
+.botao-nav {
+    background: var(--vermelho);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 999px;
+    transition: transform .2s;
+}
+.botao-nav:hover { color: #fff; transform: translateY(-2px); }
+
+/* Menu hambúrguer feito só com CSS (checkbox escondido) */
+#menu-toggle { display: none; }
+.menu-icone { display: none; color: #fff; font-size: 28px; cursor: pointer; }
+
+/* 5) SEÇÕES */
+
+/* HERO */
+#boas-vindas {
+    max-width: none;
+    background: linear-gradient(120deg, #1f1814 40%, #3a281d);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 72px max(24px, calc((100vw - var(--largura)) / 2));
+}
+#boas-vindas > * { margin: 0; max-width: none; }
+.titulo-burguer { text-align: left; margin-bottom: 16px; }
+#boas-vindas p { color: var(--borda); margin-bottom: 12px; max-width: 420px; }
+#boas-vindas strong { color: #fff; }
+#boas-vindas .botao-primario { margin-top: 16px; }
+.hero-imagem {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 16px;
+    justify-self: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .5);
+}
+
+/* PRODUTOS (faixa de categorias) */
+#produtos { background: var(--vermelho-sombra); padding: 40px 24px; }
+#produtos h2 { font-size: 26px; margin-bottom: 20px; }
+#produtos ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+#produtos li {
+    background: #fff;
+    border: 2px solid var(--borda);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* CARDÁPIO */
+.cardapio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+.cardapio-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--creme);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform .25s, box-shadow .25s;
+}
+.cardapio-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
+}
+.cardapio-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+.cardapio-item p { font-size: 13px; margin: 8px 0 12px; flex-grow: 1; }
+.preco {
+    font-family: var(--fonte-titulo);
+    color: var(--vermelho);
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+.selo {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    background: var(--vermelho);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* MONTE SEU HAMBÚRGUER */
+#monte { background: var(--amarelo-suave); text-align: center; }
+#monte > p { margin-bottom: 24px; }
+#monte img { margin: 0 auto 32px; border-radius: 16px; max-height: 320px; width: 100%; object-fit: cover; }
+#monte h3 { margin-bottom: 20px; }
+#monte ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: passo; }
+#monte li {
+    counter-increment: passo;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    font-weight: 600;
+}
+#monte li::before {   /* numeração faz sentido: são passos em sequência */
+    content: counter(passo);
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 32px;
+    color: var(--vermelho);
+}
+
+/* SOBRE */
+#sobre { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; max-width: var(--largura); margin: 0 auto; }
+#sobre > * { max-width: none; }
+#sobre img { border-radius: 16px; width: 100%; }
+#sobre h2 { text-align: left; margin-bottom: 16px; }
+.etiqueta { color: var(--vermelho); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+#sobre p { margin-bottom: 20px; }
+
+/* DEPOIMENTOS */
+#depoimentos { 
+    background: var(--amarelo-suave); 
+    background-image: url('images/vh-burger-icone-bg.svg'); 
+    background-size: 300px auto; 
+    background-repeat: repeat;
+    z-index: 1;
+}
+
+.depoimentos-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 24px; 
+}
+
+.depoimento {
+    background: #fff;
+    border-radius: 16px;    
+    border: 2px solid var(--amarelo);
+    padding: 24px;
+}
+
+.depoimento blockquote { 
+    font-style: italic; 
+    color: var(--escuro); 
+    font-size: 14px; 
+    margin-bottom: 16px; 
+}
+
+.depoimento figcaption { font-size: 13px; color: var(--texto-suave); }
+.depoimento strong { color: var(--escuro); }
+
+/* FORMULÁRIOS (reserva e contato) */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+    max-width: 640px;
+}
+form > .campo-inteiro,
+form > textarea,
+form > button { grid-column: 1 / -1; }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 13px; font-weight: 600; }
+input, select, textarea {
+    width: 100%;
+    font-size: 14px;
+    padding: 12px 14px;
+    border: 2px solid var(--borda);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--escuro);
+}
+textarea { min-height: 90px; resize: vertical; }
+#reserva > p { text-align: center; margin: -24px auto 32px; }
+
+/* CONTATO (faixa vermelha, como o "Bateu a fome?" do Figma) */
+#contato { background: var(--vermelho); max-width: none; text-align: center; }
+#contato h2, #contato p, #contato label { color: #fff; }
+#contato > p { margin: -24px auto 32px; }
+#contato form { text-align: left; }
+#contato .botao-branco { margin-top: 24px; }
+.botao-branco {
+    display: inline-block;
+    background: #fff;
+    color: var(--escuro);
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 999px;
+}
+.botao-branco:hover { color: var(--vermelho); }
+
+/* RODAPÉ */
+footer {
+    background: var(--escuro);
+    padding: 32px 24px 80px;
+    color: var(--borda);
+}
+footer > * { display: flex; }
+.logo-rodape img { height: 28px; width: auto; margin-bottom: 12px; }
+footer p { color: var(--borda); font-size: 13px; }
+.redes { gap: 20px; flex-wrap: wrap; margin-top: 16px; }
+.redes a { color: var(--borda); font-size: 13px; }
+.redes a:hover { color: var(--amarelo); }
+
+/* Carrinho fixo (visual apenas, sem JavaScript por enquanto) */
+.carrinho-flutuante {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    background: var(--escuro);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+}
+
+/* 6) RESPONSIVO — mobile first na prática: ajustamos de baixo para cima */
+
+/* Tablet */
+@media (max-width: 960px) {
+    .cardapio-grid { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 44px; }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+    section { padding: 48px 20px; }
+    h2 { font-size: 30px; margin-bottom: 28px; }
+
+    /* Menu: logo | Peça agora | ☰, e a lista abre abaixo */
+    .logo { order: 1; margin-right: auto; }
+    .botao-nav { order: 2; padding: 8px 16px; }
+    .menu-icone { order: 3; display: block; }
+    .menu-links {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--escuro);
+        padding: 0 24px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .3s;
+    }
+    .menu-links a { display: block; padding: 14px 0; font-size: 16px; }
+    #menu-toggle:checked ~ .menu-links { max-height: 400px; padding-bottom: 12px; }
+
+    #boas-vindas, #sobre { grid-template-columns: 1fr; gap: 24px; }
+    #boas-vindas { padding: 40px 20px; }
+    .hero-imagem { grid-column: 1; grid-row: auto; max-width: 100%; aspect-ratio: 4 / 3; }
+
+    .cardapio-grid, .depoimentos-grid, #monte ol, form { grid-template-columns: 1fr; }
+    .cardapio-item { padding: 20px; }
+}
